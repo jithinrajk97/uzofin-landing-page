@@ -1,0 +1,89 @@
+$relaxed: cubic-bezier(0.4, 0, 0.2, 1);
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: 10px;
+  padding: 15px 23px;
+  border: 1px solid transparent;
+  border-radius: 36px;
+  font-size: 16px;
+  line-height: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  transition: transform 0.6s $relaxed, box-shadow 0.8s $relaxed;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    @include ring-mask;
+  }
+
+  &--primary {
+    background: linear-gradient(120.25deg, #8c01fa -3%, #000 102.3%) border-box;
+
+    &::before { background: linear-gradient(90deg, #440179, #8b01f9); }
+  }
+
+  &--outline {
+    background: rgba($bg, 0.2);
+
+    &::before { background: linear-gradient(90deg, #ba9cff, #2f0054); }
+  }
+
+  &__label {
+    position: relative;
+    top: 1px; 
+  }
+
+  &__arrows {
+    display: block;
+    width: 26px;
+    height: 20px;
+    margin-inline: -6px;
+    padding-inline: 6px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7px, #000 19px, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7px, #000 19px, transparent);
+  }
+
+  &__strip {
+    display: flex;
+    gap: 10px;
+    width: 38px;
+    color: #f4f0ff;
+    transform: translateX(-24px);
+    transition: transform 0.9s $relaxed;
+
+    svg {
+      flex: none;
+      width: 14px;
+      height: 20px;
+    }
+  }
+
+  @include hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 32px rgba($violet, 0.28);
+
+    .btn__strip { transform: translateX(0); }
+  }
+
+  &:active {
+    transform: scale(0.98);
+    transition-duration: 0.15s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    .btn__strip { transition: none; }
+  }
+}

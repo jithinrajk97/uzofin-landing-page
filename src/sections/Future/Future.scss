@@ -1,0 +1,71 @@
+.future {
+  position: relative;
+  padding: f(168.5, 110) 20px 38px;
+  text-align: center;
+
+  h2 {
+    position: relative;
+    width: fit-content;
+    left: f(1);
+    margin: 0 auto;
+    font-size: min(#{f(96, 34)}, 8.7vw);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.0208em;
+  }
+
+  &__line {
+    position: relative;
+    display: block;
+    white-space: nowrap;
+  }
+
+  em {
+    font-style: normal;
+    font-weight: 500;
+    padding-bottom: 0.15em;
+    @include gradient-text(linear-gradient(45.1deg, #714dff -72.1%, #9c83ff -4%, #e151ff 74.1%, #fff759 103.7%));
+  }
+
+  &__disc {
+    position: absolute;
+    mix-blend-mode: screen;
+    pointer-events: none;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+
+    &--right {
+      left: 5.167em;
+      top: -1.23em;
+      width: 1.5625em;
+    }
+
+    &--left {
+      left: -0.771em;
+      top: 0.7055em;
+      width: 1.771em;
+    }
+  }
+
+  &__cta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 32px;
+    margin-top: f(94.5, 48);
+  }
+
+  @include down($bp-md) {
+    padding-block: 72px 32px;
+
+    &__cta { margin-top: 36px; }
+  }
+
+  @include down($bp-sm) {
+    &__cta { gap: 14px; }
+  }
+}

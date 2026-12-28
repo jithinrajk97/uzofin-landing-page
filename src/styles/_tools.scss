@@ -1,0 +1,79 @@
+@use 'sass:math';
+
+$design-width: 1732; 
+
+$bg: #030303;
+$text: #ffffff;
+$text-muted: #c4c4c4;
+$cyan: #37ccf7;
+$violet: #8c01fa;
+$dot: #1fcff1; 
+$font: 'Poppins', system-ui, sans-serif;
+$font-footer: 'Lato', system-ui, sans-serif;
+$heading-gradient: linear-gradient(25deg, #714dff 0%, #9c83ff 59.6%, #e151ff 78%);
+
+$bp-lg: 1100px; 
+$bp-md: 740px; 
+$bp-sm: 480px;
+
+
+@function f($px, $min: null) {
+  $vw: math.div($px, $design-width) * 100vw;
+  @if $px < 0 {
+    @if $min == null {
+      @return max(#{$px * 1px}, #{$vw});
+    }
+    @return clamp(#{$px * 1px}, #{$vw}, #{$min * 1px});
+  }
+  @if $min == null {
+    @return min(#{$px * 1px}, #{$vw});
+  }
+  @return clamp(#{$min * 1px}, #{$vw}, #{$px * 1px});
+}
+
+@mixin down($bp) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin gradient-text($gradient) {
+  background-image: $gradient;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+
+@mixin ring-mask {
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+
+@mixin glow-idle {
+  box-shadow: 0 0 72px transparent, inset 0 0 0 1px transparent;
+  opacity: 0.75;
+  transition: box-shadow 0.6s ease;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: glow-breathe 3.6s ease-in-out infinite alternate paused; 
+  }
+}
+
+@mixin glow-breathing($color, $strength: 20%) {
+  box-shadow:
+    0 0 72px color-mix(in srgb, #{$color} $strength, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #{$color} 25%, transparent);
+  animation-play-state: running;
+}

@@ -1,0 +1,85 @@
+.developers {
+  --lines: #{f(560)};
+  --shift: #{f(26)};
+
+  position: relative;
+  isolation: isolate;
+  padding: f(160, 96) 0 calc(var(--lines) / 2 - #{f(56)});
+  text-align: center;
+
+  h2 {
+    padding: 0 20px 0 calc(20px + var(--shift));
+    font-size: f(80, 34);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  em {
+    font-style: normal;
+    @include gradient-text(linear-gradient(19deg, #714dff -92.9%, #9c83ff 20.5%, #e151ff 55.1%));
+  }
+
+  p {
+    margin: f(16, 12) 0 f(32, 24);
+    padding: 0 20px 0 calc(20px + var(--shift));
+    font-size: f(20, 15);
+    line-height: 1.2;
+    color: $text-muted;
+    text-wrap: balance;
+  }
+
+  &__cta {
+    position: relative;
+    padding-left: var(--shift);
+  }
+
+  &__lines {
+    position: absolute;
+    z-index: -1;
+    top: calc(50% - #{f(1.8)});
+    left: 0;
+    width: 100%;
+    height: var(--lines);
+    overflow: hidden;
+    transform: translateY(-50%);
+    pointer-events: none;
+
+    canvas {
+      display: block;
+      width: calc(100% + var(--shift) * 0.84);
+      height: 100%;
+    }
+
+    img {
+      position: absolute;
+      top: -4.6%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  @include down($bp-lg) {
+    --lines: 268px;
+    --shift: 0px;
+
+    p {
+      margin-bottom: 76px;
+      line-height: 1.5;
+    }
+  }
+
+  @include down($bp-md) {
+    --lines: 220px;
+
+    padding-block: 36px 72px;
+
+    p { margin-bottom: 52px; }
+
+    &__lines {
+      -webkit-mask-image: linear-gradient(#000 62%, transparent 86%);
+      mask-image: linear-gradient(#000 62%, transparent 86%);
+    }
+  }
+}

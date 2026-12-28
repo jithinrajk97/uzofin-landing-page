@@ -1,0 +1,159 @@
+@mixin ring-glow($shape, $color, $alpha) {
+  background: radial-gradient(
+    $shape,
+    rgba($color, $alpha),
+    rgba($color, $alpha * 0.7) 30%,
+    rgba($color, $alpha * 0.4) 54%,
+    rgba($color, $alpha * 0.11) 82%,
+    transparent
+  );
+}
+
+.hero {
+  position: relative;
+  min-height: f(720);
+  padding-top: f(250, 170);
+  padding-bottom: 40px;
+
+  &__rings {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    pointer-events: none;
+  }
+
+  &__ring {
+    --ring-x: #{f(-927.4, -416.4)};
+    $y: f(-740, -332.3);
+    position: absolute;
+    top: $y;
+    width: f(1464, 657);
+    aspect-ratio: 1;
+    mix-blend-mode: screen;
+
+    img {
+      position: relative;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero__dim::before { top: calc(#{f(225, 130)} - #{$y}); }
+
+    &--left {
+      left: var(--ring-x);
+
+      .hero__glow { @include ring-glow(41% 22% at 63.4% 59.1%, rgb(150, 42, 242), 0.36); }
+      .hero__dim::before { left: calc(50vw - #{f(750)} - var(--ring-x)); }
+    }
+
+    &--right {
+      right: var(--ring-x);
+
+      .hero__glow { @include ring-glow(41% 22% at 36.6% 59.1%, rgb(155, 45, 250), 0.38); }
+      .hero__dim::before { right: calc(50vw - #{f(750)} - var(--ring-x)); }
+    }
+  }
+
+  &__glow {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__dim {
+    position: absolute;
+    inset: 0;
+    -webkit-mask: radial-gradient(closest-side, transparent 75%, #000 75.5% 95.5%, transparent 96%);
+    mask: radial-gradient(closest-side, transparent 75%, #000 75.5% 95.5%, transparent 96%);
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: f(1500);
+      height: f(420, 300);
+      border-radius: f(140, 60);
+      background: rgba($bg, 0.68);
+      filter: blur(f(70, 30));
+    }
+  }
+
+  &__content {
+    position: relative;
+    left: f(1);
+    width: f(1450);
+    max-width: calc(100% - 40px);
+    margin: 0 auto;
+    text-align: center;
+
+    h1 {
+      font-size: f(64, 32);
+      line-height: 1.5;
+      letter-spacing: 1px;
+    }
+
+    em {
+      font-style: normal;
+      font-weight: 500;
+      @include gradient-text(linear-gradient(90deg, #00fff3 -45%, #ab5eff 104%));
+    }
+
+    p {
+      max-width: f(995, 640);
+      margin: f(35, 20) auto 0;
+      font-size: f(22, 16);
+      letter-spacing: 0.02em;
+      color: $text-muted;
+    }
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 32px;
+    margin-top: f(48, 32);
+  }
+
+  @include down($bp-lg) {
+    padding-top: clamp(150px, 22vw, 200px);
+    padding-bottom: 72px;
+
+    &__content {
+      h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        line-height: 1.3;
+      }
+
+      p {
+        font-size: clamp(16px, 2.2vw, 20px);
+        text-wrap: balance;
+      }
+    }
+  }
+
+  @media (min-width: 600px) and (max-width: $bp-lg) and (min-height: 501px) {
+    &__content em { display: inline-block; }
+  }
+
+  @include down($bp-md) {
+    padding-bottom: 40px;
+
+    &__ring { --ring-x: calc(min(43vw, 226px) - 642px); }
+  }
+
+  @media (max-width: $bp-lg) and (max-height: 500px) and (orientation: landscape) {
+    padding-top: 100px;
+
+    &__content {
+      h1 { font-size: clamp(24px, 3.6vw, 36px); }
+      p { margin-top: 16px; }
+    }
+
+    &__cta { margin-top: 24px; }
+  }
+
+  @include down($bp-sm) {
+    &__content h1 { font-size: clamp(26px, 8.2vw, 32px); }
+    &__cta { gap: 14px; margin-inline: -10px; }
+    &__cta .btn { padding-inline: clamp(14px, 4.6vw, 18px); font-size: 14px; }
+  }
+}

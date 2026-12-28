@@ -1,0 +1,170 @@
+.support {
+  position: relative;
+  isolation: isolate;
+  padding: f(157, 90) 0;
+
+  &__gradient {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    height: 187px;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -20px;
+    background: linear-gradient($bg, rgba($bg, 0));
+  }
+
+  &::after {
+    bottom: -23px;
+    background: linear-gradient(rgba($bg, 0), $bg);
+  }
+
+  &__title {
+    position: relative;
+    top: f(1);
+    z-index: 2;
+    text-align: center;
+
+    p {
+      font-size: f(36, 20);
+      line-height: 1;
+      color: $cyan;
+    }
+
+    h2 {
+      margin-top: f(16, 12);
+      font-size: f(96, 44);
+      line-height: 0.8958;
+    }
+
+    em {
+      font-style: normal;
+      padding-bottom: 0.1em;
+      @include gradient-text(linear-gradient(26.7deg, #714dff -46.6%, #9c83ff 36.9%, #e151ff 62.6%));
+    }
+  }
+
+  &__track {
+    position: relative;
+    z-index: 2;
+    height: f(440, 390);
+    margin-top: f(72, 48);
+    overflow: hidden;
+    overflow: clip visible;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+
+    &:active { cursor: grabbing; }
+    &:focus-visible { outline-offset: -4px; }
+  }
+
+  @include down($bp-md) {
+    padding-block: 48px 40px;
+
+    &__track { height: 260px; margin-top: 32px; }
+  }
+
+  @include down(360px) {
+    &__track { height: 300px; }
+  }
+}
+
+.support-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: f(460, 380);
+  height: f(320, 290);
+  padding: 0 f(30, 20) f(3);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: rgba(#fff, 0.1) border-box;
+  text-align: center;
+  translate: 0 var(--rise, 0px);
+  will-change: transform;
+  transition: background 0.35s ease, border-color 0.35s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(#fff, 0.235), rgba(#fff, 0.012) 65%);
+    pointer-events: none;
+    @include ring-mask;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    @include glow-idle;
+  }
+
+  h3 {
+    margin-bottom: 3px;
+    font-size: f(30, 23);
+    line-height: 1.5;
+    white-space: nowrap;
+    background: linear-gradient(90deg, #440178, $violet);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 2px transparent;
+  }
+
+  p {
+    font-size: f(22, 17);
+    line-height: 1.5;
+    color: rgba(#fff, 0.8);
+  }
+
+  a {
+    padding-block: 10px;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 0.075em;
+    text-decoration-thickness: 1px;
+    transition: color 0.25s ease;
+
+    @include hover { color: $cyan; }
+  }
+
+  @include hover {
+    background: rgba(#fff, 0.15) border-box;
+    border-color: rgba($cyan, 0.5);
+
+    &::after { @include glow-breathing($cyan, 34%); }
+  }
+
+  @include down($bp-md) {
+    width: min(82vw, 380px);
+    height: 260px;
+
+    p { font-size: 16px; }
+    h3 { font-size: 22px; }
+  }
+
+  @include down(360px) { height: 300px; }
+}

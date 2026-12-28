@@ -1,0 +1,53 @@
+
+.counter {
+  &.is-waiting,
+  &.is-rolling {
+    .counter__label { visibility: hidden; }
+  }
+
+  &.is-rolling {
+    position: relative;
+    display: inline-block;
+  }
+
+  &__dials {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  &__slot {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    white-space: pre;
+
+    &.is-dial {
+      $room: 0.5em;
+      $fade: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+
+      margin-left: -$room;
+      padding: 0 $room;
+      overflow: hidden;
+      -webkit-mask-image: $fade;
+      mask-image: $fade;
+    }
+  }
+
+  &__reel {
+    display: block;
+    will-change: transform;
+  }
+
+  &__glyph {
+    display: block;
+    width: max-content;
+
+    &.has-gradient {
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+  }
+}

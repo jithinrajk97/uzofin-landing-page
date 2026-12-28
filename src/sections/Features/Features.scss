@@ -1,0 +1,108 @@
+.features {
+  padding: 48px 0;
+
+  h2 {
+    font-size: f(80, 40);
+    line-height: 1.5;
+    letter-spacing: -0.8px;
+    text-align: center;
+  }
+
+  em {
+    font-style: normal;
+    font-weight: 600;
+    @include gradient-text(linear-gradient(50deg, #714dff -48.4%, #9c83ff 40.7%, #e151ff 68.1%));
+  }
+
+  &__intro {
+    width: f(1438);
+    max-width: calc(100% - 40px);
+    margin: 16px auto 0;
+    font-size: f(20, 15);
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: $text-muted;
+  }
+
+  &__rows {
+    display: grid;
+    gap: 28px;
+    margin-top: f(64, 40);
+    overflow: hidden;
+  }
+
+  @include down($bp-lg) {
+    &__intro { text-wrap: balance; }
+  }
+
+  @include down($bp-md) {
+    padding: 36px 0 18px;
+
+    &__intro { margin-top: 12px; }
+    &__rows { gap: 0; margin-top: 24px; }
+  }
+}
+
+.feature-row {
+  --gap: 30px;
+
+  &__track {
+    display: flex;
+    width: max-content;
+    margin-left: calc(var(--offset) * -1px);
+    animation: feature-slide 60s linear infinite;
+  }
+
+  &--reverse &__track { animation-direction: reverse; }
+
+  &:hover &__track { animation-play-state: paused; }
+
+  ul { display: flex; }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-right: var(--gap);
+    padding: 27px 26px;
+    border-radius: 4px;
+    font-size: 20px;
+    line-height: 30px;
+    white-space: nowrap;
+    transition: background 0.3s ease;
+
+    @include hover {
+      background: rgba($violet, 0.16);
+
+      svg { transform: translate(4px, -4px); }
+    }
+  }
+
+  span {
+    display: block;
+    width: fit-content;
+    @include gradient-text(linear-gradient(90deg, #006bf1, #00a9db));
+  }
+
+  svg {
+    width: 31px;
+    height: 31px;
+    transition: transform 0.3s ease;
+  }
+
+  @include down($bp-md) {
+    li {
+      padding: 18px 16px;
+      font-size: 16px;
+      line-height: 26px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__track { animation: none; }
+  }
+}
+
+@keyframes feature-slide {
+  to { transform: translateX(-50%); }
+}
